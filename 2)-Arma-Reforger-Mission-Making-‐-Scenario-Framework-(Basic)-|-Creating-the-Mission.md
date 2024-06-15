@@ -417,4 +417,4 @@ Then type into the box that appears, LayerTaskMove1 - the layer that we want to 
 
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/bc9895b4-b477-4fe8-bf9f-1924d229b238)
 
-And that's it - we now have a working mission where players have to clear the hamlet, then extract back to their start point! Click on the green play button to preview it.
+And that's it - we now have a working mission where players have to clear the hamlet, then extract back to their start point! Click on the green play button to preview it. If the AI don't move - double check your navmeshes, make sure that both are selected! I spent about four hours yesterday trying to work out why waypoints weren't working, only to discover that I'd forgotten to select a NavMesh.
