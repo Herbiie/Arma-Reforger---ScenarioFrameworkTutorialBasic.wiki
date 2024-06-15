@@ -8,7 +8,7 @@ I'll add the same qualifier as last time - I genuinely don't know what half of t
 
 I'm also going to create a more advanced tutorial where players deploy from a base and have to complete several objectives before extracting back to base.
 
-Massive amount of thanks to **Zeal, Dave_pilot, Naizarak, Cunnah**, **SneakyAzWhat** and **Ex0** for their help in the ArmA discord, **Useless Fodder** for his twitch stream showing the initial set up, and **Damodredd** for their support! Without all their help with the first tutorial I'd never have been able to work out this one.
+Massive amount of thanks to **Zeal, Biscuits, Dave_pilot, Naizarak, Cunnah**, **SneakyAzWhat** and **Ex0** for their help in the ArmA discord, **Useless Fodder** for his twitch stream showing the initial set up, and **Damodredd** for their support! Without all their help with the first tutorial I'd never have been able to work out this one.
 
 # Why use this over Game Master?
 
