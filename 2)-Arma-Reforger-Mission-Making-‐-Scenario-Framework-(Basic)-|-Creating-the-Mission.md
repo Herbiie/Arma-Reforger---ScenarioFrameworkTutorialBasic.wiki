@@ -99,7 +99,7 @@ For such a simple mission, we're not going to be messing around with the area, s
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/1873fa8c-afd4-451b-83ee-8398909593f8)
 
 ## Create Clear Area Task
-Now we need to create our first layer - we can do an empty layer or, we can add some present LayerTasks. In this case, we want LayerTaskClearArea.et, found in the same place as Area.et:
+Now we need to create our first layer - we can do an empty layer or, we can add some present LayerTasks. In this case, we want LayerTaskClearArea.et, found in the same place as Area.et (_You might able to skip this step as the TaskClearArea prefab makes the same thing, so I've just got an extra layer - but it works so ah well_):
 
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/2d280ad5-db87-41c4-bef5-bcb9e9ddfbba)
 
@@ -245,3 +245,143 @@ Then in the new line, type in the name of the waypoint slot - in this case, Slot
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/3f5b48ff-2e7b-4780-8439-7c39ef090fe2)
 
 We now have an AI squad defending the hamlet!
+
+## Create Exfil Task
+Now we've got our objective set up so we have a task that is complete when the hamlet is clear of enemy forces. You can click the preview button if you want to play through this.
+
+We're going to create a new Layer Task, a LayerTaskMove. In the resource browser, go to ArmaReforger>Prefabs>ScenarioFramework>Components and find LayerTaskMove.et:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/319c5a21-9ace-4966-9054-ff0e74b4126b)
+
+Drag this onto the map and make it a child on Area 1 in the Hierarchy:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/971ee771-18b2-4208-943d-8b04a242b2c2)
+
+Now, we don't want this layer spawning right away - we want it to spawn in only when the Clear Area task has been completed. So we need to change its Activation Type, that I mentioned earlier. Select LayerTaskMove1 and go to Object Properties, and select SCR_ScenarioFrameworkLayerTask:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/25aadb3c-7e93-434d-a52e-3b475f683791)
+
+And scroll down to the activation menu, where the activation type will be SAME_AS_PARENT, meaning it will be ON_INIT as Area1, its parent, is set to ON_INIT:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/7dd06b3f-cc61-4220-87a5-ff69af4fcd0a)
+
+Click on the drop down and change this to be ON_TRIGGER_ACTIVATION:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/18768501-e305-4147-968e-d6877948c04c)
+
+This layer and its childen will now not spawn until it is activated by a trigger, which we will set up after we've created the layer.
+
+Now we need to add the exfil task, so in the resource browser go to ArmaReforger>Prefabs>scenarioFramework>Compositions>LayerTasks and find TaskExfil.et (_As with the other LayerTask, I think this creates the Layer and the slow, making the LayerTaskMove1 not actually required, all the slots can just sit under TaskExfil1_):
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/7f547ceb-6b7a-4f22-9361-10c95a634627)
+
+Drag this onto the map over our start location (where we want the players to extract to):
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/f73c8840-1562-4149-985a-7021ab0a0090)
+
+And we will get another beautiful purple sphere:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/f2aa6528-3c41-4b39-823e-2ad49b71cd0e)
+
+In the hierarchy, make this a child of LayerTaskMove1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/ab2e9a33-9975-4e12-b080-fad3c2ee53dc)
+
+The first thing we will need to do is to stop the purple spheres from showing during runtime - as the default has them on for some reason. With TaskExfil1 selected click on SCR_ScenarioFrameworkLayerTask in Object Properties:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/ba4da326-3d00-449c-bb26-d912a90400da)
+
+Scroll down to debug and un-tick Show Debug Shapes During Runtime:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/4027f72e-22b0-4444-8a65-ecb4029a7d9a)
+
+Do the same for SlotExtraction1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/b1a3e672-bc92-4aa7-9e61-95623fc430f7)
+
+The default for the extraction is that you will need 75% players in the pruple sphere for 20 seconds to win. You can change the radius by changing Area Radius, change how long they need to be in the extraction area by changing Activation Countdown Timer, and change what % of players you need extracted under Minimum Players Needed Percentage (I'd advise a 100% for organised play - leave no man behind!):
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/4351d332-fcdd-4c7a-a022-82a8616c9022)
+
+### Ending the Game
+We now need to set it so that when this trigger is finished, the game ends!
+
+Make sure that SlotExtraction1 is selected in Hierarchy and SCR_ScenarioFrameworkSlotExtraction is in Object Properties, then scroll down to OnTaskFinish:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/8783d908-e139-4076-adde-ce69510262e1)
+
+Click on the + icon next to Actions On Finished:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/33784922-efeb-40c2-8e9a-38c94560e014)
+
+Select from the menu SCR_ScenarioFrameworkActionEndMission:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/fab6a181-5fae-455e-bb41-1ae4862ba5fa)
+
+Tick the box that says 'OVerride Game Over Type' and select EDITOR_FACTION_VITORY from the drop down:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/d66a06c5-8583-487b-85d4-57a5b3935148)
+
+Now when the exfil task is complete, the game will end.
+
+We don't want things to be as easy as all that, so I'm going to add another SlotAI and SlotWaypoint to make an AI squad that comes and cuts you off.
+
+So, find SlotAI.et under ArmaReforger>Prefabs>ScenarioFramework>Compositions>LayerTasks and drag it to where you want the AI to spawn, then make it a child of LayerTaskMove1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/ceea787c-a227-4d21-a527-42bda5dae9f6)
+
+Under Object Properties go back to SCR_ScenarioFrameworkSlotAI:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/77fb6f74-60e5-4af1-9758-1df404d62d6b)
+
+And then under the Asset menu click the two dots next to Object to Spawn:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/bd10495c-b493-4e9a-882f-d42c5ca23dd7)
+
+I'm going to go for another rifle squad:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/90ed04f7-2e88-4996-8e8f-e0e8798989b5)
+
+I'm also going to put the Balance on Players Count on again, and set the minimum units to 3:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/99ea36aa-e3b0-45fa-b256-00e31fc99e10)
+
+I'm then going to create a SlotWaypoint and put it by the extract location, before again making it a child of LayerTaskMove1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/fe6a06c2-1078-42e6-b7b9-ae8f892f1c5d)
+
+Under Object Properties, select SCR_ScenarioFrameworkSlotWaypoint:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/16de50f7-e846-471b-a919-143f8c5249f7)
+
+And under Waypoint I'm going to click set class:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/f286feb4-b35d-49db-952d-5c8d8ee493f2)
+
+And I'm going to select SCR_ScenarioFrameworkWaypointMove:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/c4f09762-0c0a-408c-9dde-46cb506538f8)
+
+You could also consider a WaypointAttack here instead.
+
+Go back onto SlotAI2:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/a3ae474f-2fcc-4cf0-ba8f-a0bdb18f9c22)
+
+Then under Object Properties onto SCR_ScenarioFrameworkSlotAI:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/88a60234-ea16-44b4-bb7e-a10bcb0255e0)
+
+Then scroll down to Waypoints and click set class next to Waypoint set:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/5be040b7-6e7a-4022-8eaf-3687f85a8124)
+
+Click the + icon next to Layer Name:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/871d36e3-c128-4457-a340-b3262376e237)
+
+And type in SlotWaypoint2:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/0e38cdb8-eb21-472c-ad50-90704cbd9560)
+
+Now when the AI spawn in they will start running to cut you off from your extract!
