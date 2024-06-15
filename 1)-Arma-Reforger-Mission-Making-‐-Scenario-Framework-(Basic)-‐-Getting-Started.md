@@ -176,4 +176,46 @@ This one will already have the config loaded, so we just need to click on the tw
 
 Now our AI will know where they can and can't walk, which is always helpful.
 
+## Change Respawn Type
+The default Game Mode has an auto-respawn type, where it will select a random faction, loadout and spawn point and spawn us there. We don't want this (unless you do), and so we're going to change it to the map spawn screen.
 
+To do thsi find GameModeSF in the hierarchy on the left:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/d69b8c5c-7628-4bb8-a321-a0d026f81023)
+
+Click on this then go over to the Object Properties - you'll notice that this bad boy has way more components than the mere AIWorld!
+
+Under Object Properties find SCR_RespawnSystemComponent:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/59703655-28ab-4a5b-9108-7139b0683e0b)
+
+Underneath this again you will have a line called Spawn Logic, that has a default in there of SCR_AutoSpawnLogic:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/d86583b7-8253-4207-af1c-9b8ee90e0666)
+
+We want to change this, so right click on the line and select Change Class:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/b7385d7b-b45f-4c40-855b-fe3441c7dfb5)
+
+In this new menu we want to click on SCR_MenuSpawnLogic:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/82a0139c-4cc1-4aee-961f-0fd42e91c0c2)
+
+This will change our spawn system to the default Menu system, where you can select your faction, loadout and spawn point.
+
+## Change Playbale Factions
+The default Faction Manager creates two factions - the US and the USSR - and makes them both playable. For this tutorial, we only want the US team to be playable.
+
+Find in the Hierarchy FactionManager_USxUSSR - the column may not be wide enough to display the full name but it will be the only one with the SCR_FactionManger class:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/658f0e03-0bd3-42c3-a66a-13fa5de9f178)
+
+Make sure the SCR_FactionManager component is selected and scroll down. Under Unsorted you will have two factions - US and USSR, each with colurs, flags etc.:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/27821619-bbf2-446f-9570-dacf13e81421)
+
+Scroll down again until you find the USSR faction, and untick the box next to 'Is Playable':
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/55c181c4-cbb9-4de3-8493-3d2c44924614)
+
+Now all of our prep is done and we're ready to make a mission!
