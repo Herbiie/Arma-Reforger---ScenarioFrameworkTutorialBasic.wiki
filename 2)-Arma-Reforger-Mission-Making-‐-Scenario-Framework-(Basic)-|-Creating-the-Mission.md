@@ -385,3 +385,36 @@ And type in SlotWaypoint2:
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/0e38cdb8-eb21-472c-ad50-90704cbd9560)
 
 Now when the AI spawn in they will start running to cut you off from your extract!
+
+## Activating the Exfil Layer
+Currently, the exfil task will never be spawned in as there is nothing activating it.
+
+We want it to activate once the clear area task has been finished. The way we do this is by going back onto LayerTaskClearArea1 and select SlotClearArea1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/040b33b8-55ec-4fe6-977a-10d3422972d3)
+
+Then under Object Operations selecting SCR_ScnearioFrameworkSlotClearArea:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/41db8877-88c2-4b7c-9224-275a9ffa87b7)
+
+Then we scroll down and find the OnTaskFinish menu:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/179fa570-e8e2-4c03-8c62-fad55628db42)
+
+Then click the + icon next to Actions on Finished, to add a new action that will occur when the task is finished:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/f816ed2c-c93e-47ba-af03-bfb683e432ce)
+
+Select SCR_ScenarioFrameworkActionSpawnObjects from the list:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/40de2b2b-ec1e-410e-9159-079dbdff19c6)
+
+Then click the + icon next to Name of Objects To Spawn on Action:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/92d95a89-69ce-4759-8fa8-4a339e25143b)
+
+Then type into the box that appears, LayerTaskMove1 - the layer that we want to spawn once the clear area task has been completed:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/bc9895b4-b477-4fe8-bf9f-1924d229b238)
+
+And that's it - we now have a working mission where players have to clear the hamlet, then extract back to their start point! Click on the green play button to preview it.
