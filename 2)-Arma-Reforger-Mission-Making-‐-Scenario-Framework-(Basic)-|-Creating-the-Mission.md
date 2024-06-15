@@ -214,5 +214,34 @@ Scroll down again and you'll have a Waypoint Menu which just has one line saying
 
 ![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/49b3dd62-bcf6-4d80-b0db-e904959cbcb5)
 
+From the list select SCR_ScenarioFrameworkWaypointDefend:
 
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/2925b30c-fff6-4762-9105-cc0969dde68b)
 
+This will change the entity on the map to a Defend Waypoint and will give you a blue circle to show the completion radius - which for a defend waypoint is the area to be defended. You can change this radius by changing the value next to 'Completion Radius' in the Waypoint menu:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/98c61279-0e23-4139-8ff4-d58c2e929863)
+
+Now we need to tell our AI to use that waypoint. Click back on SlotAI1 on the hierarchy:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/2b8e399a-9aed-49e6-94de-c947f7e5e854)
+
+And under Object Properties select SCR_ScenarioFrameworkSlotAI:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/632bee2b-17c4-44a6-8c6f-9bc7712ace7f)
+
+Scroll down and find that Waypoints menu, then click where it says set class next to Waypoint set:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/5bc0a05b-76c7-4995-9851-737244afae93)
+
+This will add a new line called Layer Name. This is a bit confusing, as we need to put the name of the slot in here - not the name of the layer!
+
+Click on the little + icon next to Layer Name:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/9c2e807d-530a-4bdf-9588-13ec47e83688)
+
+Then in the new line, type in the name of the waypoint slot - in this case, SlotWaypoint1:
+
+![image](https://github.com/Herbiie/Arma-Reforger---ScenarioFrameworkTutorialBasic/assets/12444116/3f5b48ff-2e7b-4780-8439-7c39ef090fe2)
+
+We now have an AI squad defending the hamlet!
